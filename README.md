@@ -1,11 +1,17 @@
+<img src="docs/icon.png" width="128" alt="Reef app icon">
+
 # Reef
+
+**[Download Reef for Mac (0.9.0 beta)](https://github.com/ppithan/reef-k86-mac/releases/download/v0.9.0/Reef-0.9.0.dmg)**
+
+The green Code button downloads the source code, not the app.
 
 A native Mac app for the Attack Shark K86: lighting, key remapping, macros, the
 screen, and settings. No account, no network access, no Windows.
 
 ## Install
 
-1. Download `Reef-0.9.0.zip` from Releases, unzip it, and move Reef to
+1. Download `Reef-0.9.0.dmg` with the link above, open it, and drag Reef onto
    Applications.
 2. Open it. Reef isn't signed by Apple, so macOS stops it the first time. Go to
    System Settings > Privacy & Security, scroll down, and choose Open Anyway.
@@ -20,7 +26,7 @@ Connecting for what has been tried on a real keyboard.
 Needs macOS 15 or later and Apple's Command Line Tools.
 
     scripts/build-app.sh      # makes dist/Reef.app
-    scripts/build-app.sh package   # both chips, zipped to share
+    scripts/build-app.sh package   # both chips, packed to share
     swift run reefcheck       # protocol checks against a simulated K86
     swift run reefcheck device-save backup.json   # read everything off the keyboard
     swift run reefcheck device-test backup.json   # change, read back and restore each setting

@@ -2,7 +2,7 @@
 # Builds dist/Reef.app. Needs only Apple's Command Line Tools.
 #   scripts/build-app.sh          release build
 #   scripts/build-app.sh debug    debug build, with -render
-#   scripts/build-app.sh package  release build for both chips, zipped to share
+#   scripts/build-app.sh package  release build for both chips, packed to share
 set -euo pipefail
 cd "$(dirname "$0")/.."
 version=0.9.0
@@ -59,4 +59,5 @@ if [ "$mode" = package ]; then
   rm -f "$zip"
   ditto -c -k --norsrc --keepParent "$app" "$zip"
   echo "Packed $zip"
+  scripts/make-dmg.sh "$app" "dist/Reef-$version.dmg"
 fi

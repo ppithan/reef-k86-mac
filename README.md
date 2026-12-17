@@ -79,3 +79,7 @@ Written from public protocol research; no code was copied:
 [keyboard-studio](https://github.com/mehmetnadir/keyboard-studio),
 [monsgeek-akko-linux](https://github.com/echtzeit-solutions/monsgeek-akko-linux).
 Not affiliated with Attack Shark.
+
+## Licence
+
+[MIT](LICENSE)

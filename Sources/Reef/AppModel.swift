@@ -504,6 +504,13 @@ final class AppModel {
     }
   }
 
+  /// Makes these keyboard slots match the list, erasing any it no longer fills.
+  func syncMacros(_ slots: Range<Int>) {
+    for i in slots {
+      if i < saved.macros.count, saved.macros[i].fits { storeMacro(i) } else { enqueue("macro-\(i)") { try $0.eraseMacro(slot: i) } }
+    }
+  }
+
   /// Saves a macro, and updates keys that use it: the playback mode is stored
   /// with the key, not with the macro.
   func saveMacro(_ i: Int) {
@@ -575,6 +582,7 @@ final class AppModel {
     guard ask.runModal() == .alertFirstButtonReturn, matrixKnown else { return }
     // An undo from before the import must not land in the imported list.
     (undoAction, message) = (nil, nil)
+    let slots = max(saved.macros.count, b.macros.count)
     saved.macros = b.macros
     saved.paint = b.paint
     light = b.light
@@ -586,7 +594,7 @@ final class AppModel {
     side.brightness = min(max(side.brightness, 0), 4)
     if light.effect == .perKey { applyPaint() } else { applyLight() }
     applySide()
-    for i in b.macros.indices where b.macros[i].fits { storeMacro(i) }
+    syncMacros(0..<min(slots, Board.macroSlots))
     restore(b.base, b.fn)
   }
 

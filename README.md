@@ -2,7 +2,7 @@
 
 # Reef
 
-**[Download Reef for Mac (0.9.0 beta)](https://github.com/ppithan/reef-k86-mac/releases/download/v0.9.0/Reef-0.9.0.dmg)**
+**[Download Reef for Mac (0.9.1 beta)](https://github.com/ppithan/reef-k86-mac/releases/download/v0.9.1/Reef-0.9.1.dmg)**
 
 The green Code button downloads the source code, not the app.
 
@@ -11,7 +11,7 @@ screen, and settings. No account, no network access, no Windows.
 
 ## Install
 
-1. Download `Reef-0.9.0.dmg` with the link above, open it, and drag Reef onto
+1. Download `Reef-0.9.1.dmg` with the link above, open it, and drag Reef onto
    Applications.
 2. Open it. Reef isn't signed by Apple, so macOS stops it the first time. Go to
    System Settings > Privacy & Security, scroll down, and choose Open Anyway.

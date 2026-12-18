@@ -70,7 +70,7 @@ struct MacrosView: View {
     recorder.stop()
     guard !(i..<model.saved.macros.count).contains(where: model.macroUsed) else { deleteBlocked = true; return }
     let gone = model.saved.macros.remove(at: i)
-    for j in i..<model.saved.macros.count { model.storeMacro(j) }
+    model.syncMacros(i..<model.saved.macros.count + 1)
     selected = model.saved.macros.isEmpty ? nil : min(i, model.saved.macros.count - 1)
     model.undoable("“\(gone.name)” deleted") {
       guard model.saved.macros.count < Board.macroSlots else { return }
@@ -78,7 +78,7 @@ struct MacrosView: View {
       let n = model.saved.macros.count
       let at = i > n || (i..<n).contains(where: model.macroUsed) ? n : i
       model.saved.macros.insert(gone, at: at)
-      for j in at...n { model.storeMacro(j) }
+      model.syncMacros(at..<n + 1)
       selected = at
     }
   }

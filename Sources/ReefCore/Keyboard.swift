@@ -221,8 +221,11 @@ public final class Keyboard {
 
   public func setMacro(slot: Int, _ m: Macro) throws {
     guard let blob = m.blob else { return }
-    for p in Packet.macro(slot: slot, blob: blob, family: board.family) { try write(p, settle: 0.1) }
-    nextWrite = Date().addingTimeInterval(1)
+    try restoreMacro(slot: slot, blob)
+  }
+
+  public func eraseMacro(slot: Int) throws {
+    try restoreMacro(slot: slot, [UInt8](repeating: 0, count: 256))
   }
 
   public func setPerKey(_ colors: [RGB], brightness: Int) throws {
@@ -316,11 +319,7 @@ extension Keyboard {
 
   /// Writes all 256 bytes, trailing zeros included, so nothing is left behind.
   public func restoreMacro(slot: Int, _ bytes: [UInt8]) throws {
-    let pages = bytes.chunked(Packet.pageData)
-    for (i, p) in pages.enumerated() {
-      try write(Packet.make(
-        [board.family.setMacro, UInt8(slot), UInt8(i), UInt8(Packet.pageData), i == pages.count - 1 ? 1 : 0], payload: p), settle: 0.1)
-    }
+    for p in Packet.macro(slot: slot, blob: bytes, family: board.family) { try write(p, settle: 0.1) }
     nextWrite = Date().addingTimeInterval(1)
   }
 }

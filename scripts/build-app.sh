@@ -5,7 +5,7 @@
 #   scripts/build-app.sh package  release build for both chips, packed to share
 set -euo pipefail
 cd "$(dirname "$0")/.."
-version=0.9.0
+version=0.9.1
 mode="${1:-release}"
 config="$mode"
 [ "$mode" = package ] && config=release

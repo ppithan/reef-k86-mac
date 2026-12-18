@@ -179,14 +179,11 @@ public enum Packet {
   // MARK: Macros
 
   public static func macro(slot: Int, blob: [UInt8], family: Family) -> [[UInt8]] {
+    // The whole slot, so nothing of an older, longer macro stays readable.
     let pages = blob.chunked(pageData)
-    // Through the page holding the four-zero terminator, so an older, longer
-    // macro in the same slot can't play on past the end of this one.
-    let end = (blob.lastIndex { $0 != 0 } ?? 0) + 4
-    let last = min(end / pageData, pages.count - 1)
-    return (0...last).map { i in
+    return pages.indices.map { i in
       make(
-        [family.setMacro, UInt8(slot), UInt8(i), UInt8(pageData), i == last ? 1 : 0],
+        [family.setMacro, UInt8(slot), UInt8(i), UInt8(pageData), i == pages.count - 1 ? 1 : 0],
         payload: pages[i])
     }
   }

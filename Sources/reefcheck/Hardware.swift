@@ -135,6 +135,15 @@ func deviceTest(_ path: String) throws {
     try step(name, change: { try k.setMacro(slot: 49, m) }, took: { try k.macroBytes(slot: 49) == m.blob! },
       restore: { try k.restoreMacro(slot: 49, was.macros[49]) }, back: { try k.macroBytes(slot: 49) == was.macros[49] })
   }
+  var long = Macro(name: "long"), short = Macro(name: "short")
+  long.events = (0..<120).map { .init(code: 4, pressed: $0 % 2 == 0, delay: 20) }
+  short.events = Array(long.events.prefix(2))
+  try step("short macro over a long one leaves nothing", change: { try k.setMacro(slot: 49, long); try k.setMacro(slot: 49, short) },
+    took: { try k.macroBytes(slot: 49) == short.blob! },
+    restore: { try k.restoreMacro(slot: 49, was.macros[49]) }, back: { try k.macroBytes(slot: 49) == was.macros[49] })
+  try step("erased macro is gone", change: { try k.setMacro(slot: 49, long); try k.eraseMacro(slot: 49) },
+    took: { try k.macroBytes(slot: 49).allSatisfy { $0 == 0 } },
+    restore: { try k.restoreMacro(slot: 49, was.macros[49]) }, back: { try k.macroBytes(slot: 49) == was.macros[49] })
   let diff = same(was, try readAll(k))
   print(diff.isEmpty ? "✓ full read-back is equivalent to the backup" : "✗ differs from the backup: \(diff)")
   exit(diff.isEmpty ? 0 : 1)
